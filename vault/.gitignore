@@ -1,0 +1,28 @@
+# ── Obsidian per-machine state (the #1 cause of cross-machine sync conflicts) ──
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/.cache/
+.trash/
+
+# ── OS noise ──
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# ── Never sync raw transcripts or heavy media ──
+# Distilled session notes ARE synced. Raw agent transcripts are not: they are
+# enormous, they are full of pasted credentials, and re-reading one costs more
+# context than it returns.
+*.jsonl
+*.db
+*.db-wal
+*.db-shm
+
+# ── Belt and braces. The sync hook scrubs credentials out of notes, but a file
+#    literally named .env has no business in a knowledge base. ──
+.env
+.env.*
+*.pem
+*.key
+id_rsa*

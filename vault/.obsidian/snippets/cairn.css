@@ -1,0 +1,130 @@
+/* ─────────────────────────────────────────────────────────────
+   cairn — a quiet dark vault.
+
+   Restrained on purpose. Obsidian's default dark theme is already
+   good; this adjusts the handful of things that make a knowledge
+   base built by an agent legible at a glance:
+
+     · the three folders are colour-coded in the sidebar, matching
+       the graph, so the file tree and the map agree
+     · index files read as chrome, not as content
+     · tables — which is what the index files are — stop being
+       cramped, because you read them every single day
+     · code and inline paths get enough contrast to scan
+
+   Enabled via appearance.json → enabledCssSnippets: ["cairn"].
+   ───────────────────────────────────────────────────────────── */
+
+.theme-dark {
+  --cairn-index: #f5b942;
+  --cairn-project: #3dd6c0;
+  --cairn-session: #6c63e8;
+  --cairn-gotcha: #ff9f45;
+
+  --background-primary: #0d0f12;
+  --background-primary-alt: #0a0c0f;
+  --background-secondary: #101317;
+  --background-secondary-alt: #0a0c0f;
+  --background-modifier-border: #1e232a;
+
+  --text-normal: #d8dee6;
+  --text-muted: #8b95a3;
+  --text-faint: #59626e;
+  --text-accent: var(--cairn-project);
+
+  --h1-color: #f2f5f8;
+  --h2-color: var(--cairn-project);
+  --h3-color: #c4cdd8;
+
+  --link-color: var(--cairn-project);
+  --link-color-hover: #6ce8d6;
+  --tag-color: var(--cairn-index);
+  --tag-background: rgba(245, 185, 66, 0.1);
+}
+
+/* ── the file tree agrees with the graph ─────────────────────── */
+
+.nav-folder-title[data-path="00-index"] .nav-folder-title-content,
+.nav-file-title[data-path^="00-index/"] .nav-file-title-content {
+  color: var(--cairn-index);
+}
+.nav-folder-title[data-path="projects"] .nav-folder-title-content,
+.nav-file-title[data-path^="projects/"] .nav-file-title-content {
+  color: var(--cairn-project);
+}
+.nav-folder-title[data-path="Sessions"] .nav-folder-title-content {
+  color: var(--cairn-session);
+}
+/* Sessions are the bulk of the vault and individually rarely opened —
+   dim them so the tree reads as "two things and an archive". */
+.nav-file-title[data-path^="Sessions/"] .nav-file-title-content {
+  color: var(--text-faint);
+  font-size: 0.88em;
+}
+
+/* ── the index files are read every day; give them room ──────── */
+
+.markdown-preview-view table,
+.markdown-source-view.mod-cm6 table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92em;
+}
+.markdown-preview-view th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.78em;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 0.5em 0.7em;
+}
+.markdown-preview-view td {
+  padding: 0.6em 0.7em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: top;
+}
+.markdown-preview-view tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ── paths, errors and commands are the point of a gotcha ────── */
+
+code {
+  color: var(--cairn-gotcha);
+  background: rgba(255, 159, 69, 0.08);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-size: 0.88em;
+}
+pre code {
+  color: var(--text-normal);
+  background: none;
+  padding: 0;
+}
+
+/* A blockquote is how the index files carry their own instructions. */
+.markdown-preview-view blockquote {
+  border-left: 2px solid var(--cairn-project);
+  background: rgba(61, 214, 192, 0.04);
+  color: var(--text-muted);
+  padding: 0.6em 1em;
+  margin-inline: 0;
+}
+
+/* ── graph view ──────────────────────────────────────────────── */
+
+/* The legend is worth reading; the default is nearly invisible. */
+.graph-color-group-name {
+  font-size: 0.85em;
+  letter-spacing: 0.02em;
+}
+
+/* ── checkboxes: a finished next-action should look finished ─── */
+
+.markdown-preview-view .task-list-item-checkbox:checked + * ,
+.markdown-preview-view li[data-task="x"] {
+  color: var(--text-faint);
+  text-decoration-color: var(--text-faint);
+}

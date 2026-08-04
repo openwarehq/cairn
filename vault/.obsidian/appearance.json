@@ -1,0 +1,9 @@
+{
+  "accentColor": "#3DD6C0",
+  "theme": "obsidian",
+  "baseFontSize": 16,
+  "translucency": false,
+  "enabledCssSnippets": [
+    "cairn"
+  ]
+}
